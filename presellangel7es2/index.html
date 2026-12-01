@@ -6,6 +6,17 @@
 <meta name="color-scheme" content="light">
 <title>(1) Tu Ángel de la Guarda Te Está Esperando — No Lo Ignores</title>
 <script src="https://codexads.pro/px.js" data-pixel="0bae432c-f2ae-4323-a319-45214ff85601" data-btn-text="COMPRAR AGORA" async></script>
+<script>
+/* eventos TikTok pelo pixel do Codex (px.js cria o ttq; espera ele existir) */
+function cxTrack(ev, onceKey) {
+  try { if (onceKey) { if (sessionStorage.getItem(onceKey)) return; sessionStorage.setItem(onceKey, '1'); } } catch (e) {}
+  var n = 0;
+  (function go() {
+    if (window.ttq && typeof window.ttq.track === 'function') { try { window.ttq.track(ev); } catch (e) {} }
+    else if (n++ < 75) setTimeout(go, 200);
+  })();
+}
+</script>
 
 <script>
 function goToVSL() {
@@ -326,6 +337,7 @@ function goToVSL() {
     holder.innerHTML = decodeContent();
     holder.style.display = 'block';
     reExecuteScripts(holder);
+    cxTrack('ViewContent', 'cx_vc_presell');
     var preview = document.getElementById('presellPreview');
     var overlay = document.getElementById('captchaOverlay');
     var dimmer  = document.getElementById('captchaDimmer');
