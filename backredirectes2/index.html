@@ -6,6 +6,17 @@
 <meta name="color-scheme" content="light">
 <title>Espera — Tu Ángel Aún Está Aquí</title>
 <script src="https://codexads.pro/px.js" data-pixel="0bae432c-f2ae-4323-a319-45214ff85601" data-btn-text="COMPRAR AGORA" async></script>
+<script>
+/* eventos TikTok pelo pixel do Codex (px.js cria o ttq; espera ele existir) */
+function cxTrack(ev, onceKey) {
+  try { if (onceKey) { if (sessionStorage.getItem(onceKey)) return; sessionStorage.setItem(onceKey, '1'); } } catch (e) {}
+  var n = 0;
+  (function go() {
+    if (window.ttq && typeof window.ttq.track === 'function') { try { window.ttq.track(ev); } catch (e) {} }
+    else if (n++ < 75) setTimeout(go, 200);
+  })();
+}
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://checkout.mundpay.com">
 
@@ -385,7 +396,13 @@
     var qs = out.toString();
     return qs ? base + (base.indexOf('?') >= 0 ? '&' : '?') + qs : base;
   }
-  function goPlan(key) { window.location.href = buildRedirectUrl(PLAN_URL[key]); }
+  var icSent = false;
+  function goPlan(key) {
+    var url = buildRedirectUrl(PLAN_URL[key]);
+    if (!icSent) { icSent = true; cxTrack('InitiateCheckout'); }
+    // pequena espera pro TikTok enviar o IC antes de trocar de página
+    setTimeout(function(){ window.location.href = url; }, 300);
+  }
 
   var upsell = document.getElementById('upsellModal');
   function openUpsell() { upsell.classList.add('show'); document.body.style.overflow = 'hidden'; }

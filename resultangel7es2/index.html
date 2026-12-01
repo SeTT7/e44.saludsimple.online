@@ -479,7 +479,14 @@ window.addEventListener('scroll',()=>{clearTimeout(window._scrollTimer);window._
 // ---------- PLANES + POPUP DEL DE POR VIDA ----------
 function scrollToPlans(){ document.getElementById('planos').scrollIntoView({behavior:'smooth',block:'start'}); }
 var leaving = false;
-function goPlan(key){ leaving = true; window.location.href = buildRedirectUrl(PLAN_URL[key]); }
+var icSent = false;
+function goPlan(key){
+  leaving = true;
+  var url = buildRedirectUrl(PLAN_URL[key]);
+  if (!icSent) { icSent = true; cxTrack('InitiateCheckout'); }
+  // pequena espera pro TikTok enviar o IC antes de trocar de página
+  setTimeout(function(){ window.location.href = url; }, 300);
+}
 var upsell = document.getElementById('upsellModal');
 var exitM  = document.getElementById('exitModal');
 function openModal(m){ document.querySelectorAll('.modal.show').forEach(function(x){x.classList.remove('show');}); m.classList.add('show'); document.body.style.overflow='hidden'; }
