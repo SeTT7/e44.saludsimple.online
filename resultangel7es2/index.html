@@ -239,7 +239,7 @@ function buildRedirectUrl(base) {
     <p class="cta-label" id="ctaLabel"></p>
     <button class="cta-btn" type="button" onclick="scrollToPlans()">
       ✦ DESBLOQUEAR EL CÁNTICO SAGRADO AHORA ✦
-      <span class="cta-btn-sub">Acceso instantáneo al app El Llamado de Mi Ángel · desde <span class="money" data-usd="7.90">$7.90</span></span>
+      <span class="cta-btn-sub">Acceso instantáneo a la app El Llamado de Mi Ángel · desde <span class="money" data-usd="7.90">$7.90</span></span>
     </button>
   </div>
 </section>
@@ -288,7 +288,7 @@ function buildRedirectUrl(base) {
 
   <div class="warning-box reveal">
     <p class="warning-title">⚠ Advertencia — Lee Esto Con Atención</p>
-    <p class="warning-text">Tu ángel de la guarda te ha estado enviando señales durante años. En sueños. En números. En encuentros que parecieron coincidencias. Y tú seguiste pasando frente a ellas.<br><br><strong>Esta es la última señal.</strong><br><br>Si cierras esta página sin reclamar tu revelación, la puerta se cierra. Tu arcángel se retira. Y el ciclo de deudas, escasez y oraciones sin respuesta continúa — no porque Dios no te escuche, sino porque <strong>tú elegiste alejarte</strong> en el momento exacto en que la bendición fue puesta en tus manos.</p>
+    <p class="warning-text">Tu ángel de la guarda te ha estado enviando señales durante años. En sueños. En números. En encuentros que parecieron coincidencias. Y tú seguiste pasándolas por alto.<br><br><strong>Esta es la última señal.</strong><br><br>Si cierras esta página sin reclamar tu revelación, la puerta se cierra. Tu arcángel se retira. Y el ciclo de deudas, escasez y oraciones sin respuesta continúa — no porque Dios no te escuche, sino porque <strong>tú elegiste alejarte</strong> en el momento exacto en que la bendición fue puesta en tus manos.</p>
   </div>
 
   <p class="body-p reveal" style="text-align:center;font-size:clamp(18px,2.5vw,22px);color:var(--ink);"><strong>Elige tu plan. Acceso instantáneo.<br>El milagro — ya está esperándote.</strong></p>
@@ -467,12 +467,12 @@ function formatDate(d){if(!d)return 'el día en que naciste';var months=['enero'
 (function(){var slot=document.getElementById('revealName');if(quizName&&slot){var first=(quizName.split(/\s+/)[0]||'').trim();if(first){first=first.charAt(0).toUpperCase()+first.slice(1).toLowerCase();slot.textContent=', '+first;}}})();
 (function(){var nameDisplay=quizName?quizName.split(/\s+/)[0]:'Alma Querida';nameDisplay=esc(nameDisplay.charAt(0).toUpperCase()+nameDisplay.slice(1).toLowerCase());var bio='<strong>'+nameDisplay+'</strong>, no llegaste a esta página por accidente.<br>'+'<strong>El '+cfg.display+' te guió hasta aquí</strong> — y ha estado '+cfg.bioAction+' desde <strong>'+formatDate(dob)+'</strong>.';document.getElementById('personalBio').innerHTML=bio;})();
 
-// el resultado se abre con el pedido que la persona eligió en el quiz
+// el resultado se abre con el deseo que la persona eligió en el quiz
 (function(){
-  var DESIRE = { money:'tu paz financiera', family:'la protección de tu familia', health:'tu salud', love:'tu amor', work:'tu trabajo' };
+  var DESIRE = { money:'paz financiera', family:'proteger a tu familia', health:'salud', love:'vivir un amor verdadero', work:'crecer en el trabajo' };
   var d = DESIRE[quizDesire]; if (!d) return;
   var el = document.getElementById('desireLine');
-  el.innerHTML = 'Tu pedido por <strong>' + d + '</strong> fue escuchado — por eso el ' + cfg.display + ' se reveló a ti hoy.';
+  el.innerHTML = 'Tu deseo de <strong>' + d + '</strong> fue escuchado — por eso el ' + cfg.display + ' se te reveló hoy.';
   el.hidden = false;
 })();
 
