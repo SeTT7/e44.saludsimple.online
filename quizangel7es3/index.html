@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Revela Tu Ángel de la Guarda — Quiz Sagrado</title>
+<script src="https://codexads.pro/px.js" data-pixel="0bae432c-f2ae-4323-a319-45214ff85601" data-btn-text="COMPRAR AGORA" async></script>
+
+<script
+  src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+  data-utmify-prevent-xcod-sck
+  data-utmify-prevent-subids
+  async
+  defer
+></script>
+
+<link rel="preload" href="imagen_sagrada.jpg" as="image">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #FBF7EE;
+    --card: #FFFDF8;
+    --ink: #221B13;
+    --ink-2: #4A3F33;
+    --ink-3: #85765F;
+    --gold: #B08433;
+    --gold-2: #D9B464;
+    --gold-3: #8A6418;
+    --line: rgba(176,132,51,0.38);
+    --line-2: rgba(176,132,51,0.2);
+    --wine: #8E1F1F;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    color: var(--ink); font-family: 'Lora', Georgia, serif;
+    overflow-x: hidden;
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(ellipse 130% 55% at 50% -8%, rgba(236,204,132,0.55) 0%, rgba(236,204,132,0) 62%),
+      radial-gradient(ellipse 90% 40% at 50% 108%, rgba(214,176,104,0.22) 0%, rgba(214,176,104,0) 70%);
+  }
+  /* papel envelhecido */
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.07'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply; pointer-events: none; z-index: 1; opacity: 0.6;
+  }
+  /* moldura dupla de manuscrito */
+  body::after {
+    content: ''; position: fixed; inset: 8px;
+    border: 1px solid var(--line);
+    box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--line-2);
+    pointer-events: none; z-index: 3;
+  }
+  .rays {
+    position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 900px; height: 420px; pointer-events: none; opacity: 0.16; z-index: 1;
+  }
+
+  .shell {
+    position: relative; z-index: 2;
+    max-width: 640px; margin: 0 auto; padding: 40px 20px 60px;
+    min-height: 100vh; display: flex; flex-direction: column;
+  }
+  .brand {
+    text-align: center; font-family: 'Cinzel', serif;
+    font-size: 12px; letter-spacing: 5px; color: var(--gold-3);
+    text-transform: uppercase; margin-bottom: 30px;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+  }
+  .brand::before, .brand::after {
+    content: ''; flex: 0 0 40px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .progress {
+    width: 100%; max-width: 380px; margin: 0 auto 12px;
+    height: 5px; background: var(--line-2); border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--gold-3), var(--gold-2));
+    width: 0%; transition: width 0.6s ease;
+  }
+  .step-indicator {
+    text-align: center; font-family: 'Cinzel', serif; font-size: 11px;
+    letter-spacing: 3px; color: var(--ink-3); text-transform: uppercase; margin-bottom: 28px;
+  }
+
+  .step { display: none; animation: fadeUp 0.6s ease forwards; }
+  .step.active { display: block; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  .step-eyebrow {
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--gold-3); text-align: center; margin-bottom: 18px;
+  }
+  .step-title {
+    font-family: 'Cinzel', serif; font-size: clamp(22px, 4vw, 34px); font-weight: 900;
+    line-height: 1.25; color: var(--ink); text-align: center; margin-bottom: 14px;
+  }
+  .gold {
+    background: linear-gradient(180deg, #C99A3E 0%, #8A6418 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+  }
+  .step-sub {
+    font-size: clamp(14px, 1.9vw, 16px); color: var(--ink-2); text-align: center;
+    line-height: 1.7; font-style: italic; max-width: 520px; margin: 0 auto 32px;
+  }
+
+  /* Field input */
+  .field-wrap { max-width: 460px; margin: 0 auto; }
+  .field-label {
+    display: block; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px;
+    color: var(--gold-3); text-transform: uppercase; margin-bottom: 10px; text-align: center;
+  }
+  .input-text {
+    width: 100%; padding: 18px 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink); font-family: 'Lora', serif; font-size: 18px;
+    text-align: center; letter-spacing: 0.5px;
+    box-shadow: inset 0 1px 3px rgba(90,60,20,0.08);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .input-text::placeholder { color: var(--ink-3); font-style: italic; }
+  .input-text:focus {
+    outline: none; border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(176,132,51,0.18);
+  }
+  .date-grid { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 10px; }
+
+  /* Custom dropdown */
+  .dd { position: relative; }
+  .dd-trigger {
+    width: 100%; padding: 18px 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink); font-family: 'Lora', serif; font-size: 16px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: all 0.2s;
+  }
+  .dd.open .dd-trigger, .dd-trigger:hover {
+    border-color: var(--gold); box-shadow: 0 0 0 3px rgba(176,132,51,0.18);
+  }
+  .dd-value { color: var(--ink); }
+  .dd[data-value=""] .dd-value { color: var(--ink-3); font-style: italic; }
+  .dd-caret { color: var(--gold-3); font-size: 11px; transition: transform 0.2s; }
+  .dd.open .dd-caret { transform: rotate(180deg); }
+  .dd-panel {
+    display: none; position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 16px 40px -10px rgba(80,55,20,0.35);
+    max-height: 240px; overflow-y: auto;
+    z-index: 50;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dd.open .dd-panel { display: block; animation: ddOpen 0.18s ease; }
+  @keyframes ddOpen { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+  .dd-option {
+    display: block; width: 100%;
+    padding: 12px 14px; background: transparent; border: none;
+    color: var(--ink); font-family: 'Lora', serif; font-size: 16px;
+    text-align: center; cursor: pointer;
+    border-bottom: 1px solid var(--line-2);
+    transition: background 0.15s;
+  }
+  .dd-option:last-child { border-bottom: none; }
+  .dd-option:hover, .dd-option:focus { outline: none; background: #FBF1DA; }
+  .dd-option.selected { background: #F6E6BE; color: var(--gold-3); font-weight: 600; }
+  .field-error {
+    color: var(--wine); font-size: 13px; text-align: center;
+    margin-top: 10px; min-height: 20px; font-style: italic;
+  }
+
+  /* OPTION CARDS */
+  .options { max-width: 540px; margin: 0 auto; display: flex; flex-direction: column; gap: 11px; }
+  .option {
+    width: 100%;
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 18px 20px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    color: var(--ink-2); font-family: 'Lora', serif; font-size: 15px;
+    text-align: left; cursor: pointer; line-height: 1.55;
+    box-shadow: 0 8px 20px -16px rgba(80,55,20,0.45);
+    transition: all 0.2s ease;
+  }
+  .option:hover {
+    border-color: var(--gold);
+    background: #FFF9EC;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -16px rgba(80,55,20,0.55);
+  }
+  .option .marker {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 2px solid var(--gold);
+    flex-shrink: 0; margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .option .marker::after {
+    content: ''; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--gold-3); transform: scale(0);
+    transition: transform 0.2s;
+  }
+  .option.selected {
+    border-color: var(--gold);
+    background: #FFF4DC; color: var(--ink);
+    box-shadow: 0 0 0 3px rgba(176,132,51,0.15), 0 12px 26px -16px rgba(80,55,20,0.55);
+  }
+  .option.selected .marker::after { transform: scale(1); }
+  .option strong { color: var(--ink); font-weight: 600; }
+
+  /* CTA */
+  .cta-btn {
+    display: block; margin: 30px auto 0; width: 100%; max-width: 460px;
+    background: linear-gradient(135deg, #2BAC22 0%, #1F7D18 100%); color: white;
+    font-family: 'Cinzel', serif; font-size: clamp(15px, 2.4vw, 19px); font-weight: 700;
+    padding: 20px 32px; border-radius: 6px; text-decoration: none; letter-spacing: 1px;
+    text-align: center; line-height: 1.35;
+    box-shadow: 0 10px 26px -8px rgba(31,125,24,0.55);
+    transition: all 0.2s; position: relative; overflow: hidden; cursor: pointer;
+    border: 2px solid #37D12C;
+  }
+  .cta-btn::before {
+    content: ''; position: absolute; top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+    animation: shimmer 2.5s infinite;
+  }
+  @keyframes shimmer { 0% { left: -100%; } 100% { left: 100%; } }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 32px -8px rgba(31,125,24,0.7); }
+  .cta-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .back-link {
+    display: block; text-align: center; margin: 20px auto 0;
+    color: var(--ink-3); font-size: 13px; text-decoration: none;
+    letter-spacing: 1px; cursor: pointer; background: none; border: none;
+    font-family: 'Lora', serif; font-style: italic;
+  }
+  .back-link:hover { color: var(--gold-3); }
+
+  /* MINI-REVELAÇÃO */
+  .seal-date {
+    width: 150px; height: 150px; margin: 4px auto 26px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 35%, #FFFDF6 0%, #F4E4BD 100%);
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 0 6px var(--card), 0 0 0 7px var(--line), 0 20px 40px -16px rgba(120,80,20,0.5);
+    animation: sealIn 0.9s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  @keyframes sealIn { from { opacity: 0; transform: scale(0.8) rotate(-8deg); } to { opacity: 1; transform: none; } }
+  .seal-day { font-family: 'Cinzel', serif; font-weight: 900; font-size: 56px; line-height: 1; }
+  .seal-month { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-2); margin-top: 6px; }
+  .archangels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 440px; margin: 0 auto; }
+  .arch {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 14px 4px 12px; text-align: center;
+    box-shadow: 0 8px 18px -14px rgba(80,55,20,0.5);
+  }
+  .arch-q {
+    display: block; width: 36px; height: 36px; margin: 0 auto 8px; border-radius: 50%;
+    border: 1px dashed var(--gold); color: var(--gold-3);
+    font-family: 'Cinzel', serif; font-weight: 900; font-size: 16px; line-height: 34px;
+    animation: archPulse 2.4s ease-in-out infinite;
+  }
+  .arch:nth-child(2) .arch-q { animation-delay: 0.3s; }
+  .arch:nth-child(3) .arch-q { animation-delay: 0.6s; }
+  .arch:nth-child(4) .arch-q { animation-delay: 0.9s; }
+  @keyframes archPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(176,132,51,0.35); } 50% { box-shadow: 0 0 0 7px rgba(176,132,51,0); } }
+  .arch-n { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 1px; color: var(--ink-2); text-transform: uppercase; }
+  .reveal-note { text-align: center; font-style: italic; color: var(--ink-3); font-size: 14px; margin-top: 18px; }
+
+  /* 4 object cards */
+  .object-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    max-width: 460px; margin: 0 auto;
+  }
+  .object-card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    padding: 22px 14px 16px;
+    color: var(--ink); font-family: 'Cinzel', serif;
+    cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    box-shadow: 0 10px 22px -16px rgba(80,55,20,0.5);
+    transition: all 0.2s ease;
+  }
+  .object-card:hover {
+    border-color: var(--gold);
+    background: #FFF9EC;
+    transform: translateY(-3px);
+  }
+  .object-icon { width: 56px; height: 56px; color: var(--gold-3); }
+  .object-icon svg { width: 100%; height: 100%; }
+  .object-label {
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold-3); font-weight: 700;
+  }
+
+  /* Loading */
+  .loading-wrap {
+    display: none; text-align: center; padding: 40px 20px;
+    flex: 1; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .loading-wrap.active { display: flex; animation: fadeUp 0.6s ease forwards; }
+  .halo-loader { position: relative; width: 140px; height: 140px; margin-bottom: 40px; }
+  .halo-ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: var(--gold-3); border-right-color: var(--gold-2);
+    animation: spin 1.6s linear infinite;
+  }
+  .halo-ring:nth-child(2) { inset: 12px; border-top-color: var(--gold); border-right-color: var(--gold-3); animation: spin 2.2s linear infinite reverse; }
+  .halo-ring:nth-child(3) { inset: 26px; border-top-color: var(--gold-2); border-right-color: transparent; border-bottom-color: var(--gold); animation: spin 1.2s linear infinite; }
+  .halo-center {
+    position: absolute; inset: 40px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(236,204,132,0.75) 0%, rgba(217,180,100,0.25) 60%, transparent 100%);
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  .halo-center::before {
+    content: '✦'; position: absolute; inset: 0; display: flex;
+    align-items: center; justify-content: center;
+    color: var(--gold-3); font-size: 32px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse-glow { 0%, 100% { opacity: 0.7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+  .loading-title {
+    font-family: 'Cinzel', serif; font-size: clamp(22px, 4vw, 32px); font-weight: 900;
+    color: var(--ink); margin-bottom: 12px; letter-spacing: 1px;
+  }
+  .loading-sub {
+    font-size: clamp(15px, 2vw, 17px); color: var(--ink-2); font-style: italic;
+    line-height: 1.7; max-width: 460px; margin-bottom: 28px;
+  }
+  .loading-steps { max-width: 440px; width: 100%; text-align: left; margin: 0 auto; }
+  .loading-steps li {
+    list-style: none; padding: 9px 0; font-size: 14px; color: var(--ink-3);
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px dashed var(--line-2);
+    transition: color 0.4s ease;
+  }
+  .loading-steps li:last-child { border-bottom: none; }
+  .loading-steps li .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 1px solid var(--line);
+    flex-shrink: 0; transition: all 0.4s;
+  }
+  .loading-steps li.done { color: var(--ink); }
+  .loading-steps li.done .dot { background: var(--gold); border-color: var(--gold); }
+  .loading-steps li.active { color: var(--ink); font-weight: 600; }
+  .loading-steps li.active .dot { border-color: var(--gold); animation: pulse-dot 1s ease-in-out infinite; }
+  @keyframes pulse-dot { 0%, 100% { box-shadow: 0 0 0 0 rgba(176,132,51,0.6); } 50% { box-shadow: 0 0 0 6px rgba(176,132,51,0); } }
+
+  @media (max-width: 600px) {
+    .shell { padding: 30px 18px 50px; }
+    .date-grid { gap: 8px; }
+    .dd-trigger { padding: 16px 10px; font-size: 15px; }
+    .dd-option { padding: 14px 10px; font-size: 15px; }
+    .object-icon { width: 48px; height: 48px; }
+    .object-label { font-size: 12px; letter-spacing: 1.5px; }
+  }
+
+  /* etapa final: loading curto + imagem sagrada */
+  .pre-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .pre-wrap .halo-loader { width: 116px; height: 116px; margin: 6px 0 26px; }
+  .pre-wrap .halo-center { inset: 34px; }
+  .pre-wrap .loading-steps { max-width: 380px; }
+  .ror-frame { max-width: 460px; margin: 0 auto 20px; border-radius: 10px; overflow: hidden; background: #000;
+    box-shadow: 0 0 0 4px var(--card), 0 0 0 5px var(--gold), 0 24px 44px -18px rgba(40,25,5,0.65); }
+  .ror-frame img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; animation: rorIn 1.2s ease both; }
+  @keyframes rorIn { from { opacity: 0; filter: blur(8px); transform: scale(1.04); } to { opacity: 1; filter: none; transform: none; } }
+  .ror-ask { text-align: center; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-3); font-weight: 700; margin: 0 0 12px; }
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zmf1r7jy92");
+</script>
+</head>
+<body>
+
+<svg class="rays" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(400,0)">
+    <line x1="0" y1="0" x2="-400" y2="400" stroke="#C9A84C" stroke-width="1"/>
+    <line x1="0" y1="0" x2="-300" y2="400" stroke="#C9A84C" stroke-width="1"/>
+    <line x1="0" y1="0" x2="-200" y2="400" stroke="#C9A84C" stroke-width="1"/>
+    <line x1="0" y1="0" x2="-100" y2="400" stroke="#C9A84C" stroke-width="1"/>
+    <line x1="0" y1="0" x2="0"    y2="400" stroke="#C9A84C" stroke-width="1"/>
+    <line x1="0" y1="0" x2="100"  y2="400" stroke="#C9A84C" stroke-width="1"/>
+    <line x1="0" y1="0" x2="200"  y2="400" stroke="#C9A84C" stroke-width="1"/>
+    <line x1="0" y1="0" x2="300"  y2="400" stroke="#C9A84C" stroke-width="1"/>
+    <line x1="0" y1="0" x2="400"  y2="400" stroke="#C9A84C" stroke-width="1"/>
+  </g>
+</svg>
+
+<main class="shell">
+  <div class="brand">El Llamado de Mi Ángel</div>
+
+  <div id="quiz-ui">
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="step-indicator" id="stepIndicator">Revelación 8% completada</div>
+
+    <!-- STEP 1: SITUAÇÃO -->
+    <section class="step active" data-step="1">
+      <p class="step-eyebrow">✦ Quiz Sagrado — Comienza la Revelación ✦</p>
+      <h1 class="step-title">¿Cuál de estas situaciones <span class="gold">resuena</span> más contigo?</h1>
+      <p class="step-sub">No pienses — elige la que sientas más verdadera.</p>
+      <div class="options" data-q="sensation">
+        <button class="option" type="button" data-value="prayers"><span class="marker"></span><span>Rezo todos los días, pero siento que las bendiciones nunca llegan donde necesitan</span></button>
+        <button class="option" type="button" data-value="blocked"><span class="marker"></span><span>Hago mi parte, trabajo, me esfuerzo — pero algo siempre se traba al final</span></button>
+        <button class="option" type="button" data-value="doors"><span class="marker"></span><span>Tengo fe, pero me pregunto por qué las puertas siguen cerradas para mí</span></button>
+        <button class="option" type="button" data-value="cycle"><span class="marker"></span><span>Siento que vivo en un ciclo que no logro romper por mi cuenta</span></button>
+        <button class="option" type="button" data-value="all"><span class="marker"></span><span>Todas estas — es como si describieran exactamente lo que vivo</span></button>
+      </div>
+    </section>
+
+    <!-- STEP 2: DESEJO -->
+    <section class="step" data-step="2">
+      <p class="step-eyebrow">✦ El Deseo de Tu Corazón ✦</p>
+      <h1 class="step-title">¿Qué es lo que más <span class="gold">deseas</span> en este momento de tu vida?</h1>
+      <p class="step-sub">Elige lo que más pesa en tu corazón hoy.</p>
+      <div class="options" data-q="desire">
+        <button class="option" type="button" data-value="money"><span class="marker"></span><span><strong>Dinero</strong> — salir de las deudas y tener paz financiera</span></button>
+        <button class="option" type="button" data-value="family"><span class="marker"></span><span><strong>Mi familia</strong> — unión y protección para quienes amo</span></button>
+        <button class="option" type="button" data-value="health"><span class="marker"></span><span><strong>Salud</strong> — fuerza y sanación para mí o para alguien cercano</span></button>
+        <button class="option" type="button" data-value="love"><span class="marker"></span><span><strong>Amor</strong> — una relación verdadera y bendecida</span></button>
+        <button class="option" type="button" data-value="work"><span class="marker"></span><span><strong>Trabajo</strong> — puertas abiertas y reconocimiento</span></button>
+      </div>
+      <button class="back-link" data-back="1" type="button">← Volver</button>
+    </section>
+
+    <!-- STEP 3: NAME -->
+    <section class="step" data-step="3">
+      <p class="step-eyebrow">✦ Tu Ángel Te Llama Por Tu Nombre ✦</p>
+      <h1 class="step-title">¿Cuál es tu <span class="gold">primer nombre?</span></h1>
+      <p class="step-sub">
+        Tu ángel de la guarda conoce tu nombre desde antes de que nacieras.<br>
+        Escríbelo como siempre te han llamado.
+      </p>
+      <div class="field-wrap">
+        <label class="field-label" for="nameInput">Tu Primer Nombre</label>
+        <input type="text" id="nameInput" class="input-text" placeholder="ej. María" autocomplete="given-name" maxlength="40">
+        <div class="field-error" id="nameError"></div>
+        <button class="cta-btn" id="step3Next" type="button">✦ CONTINUAR LA REVELACIÓN ✦</button>
+        <button class="back-link" data-back="2" type="button">← Volver</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: DATE OF BIRTH -->
+    <section class="step" data-step="4">
+      <p class="step-eyebrow">✦ Las Estrellas de Tu Nacimiento ✦</p>
+      <h1 class="step-title" id="dobTitle">¿Cuándo <span class="gold">naciste?</span></h1>
+      <p class="step-sub">El día en que viniste a este mundo es una de las claves para identificar a tu ángel de la guarda.</p>
+      <div class="field-wrap">
+        <label class="field-label">Tu Fecha de Nacimiento</label>
+        <div class="date-grid">
+          <div class="dd" data-name="day" data-value="">
+            <button class="dd-trigger" type="button"><span class="dd-value">Día</span><span class="dd-caret">▾</span></button>
+            <div class="dd-panel"></div>
+          </div>
+          <div class="dd" data-name="month" data-value="">
+            <button class="dd-trigger" type="button"><span class="dd-value">Mes</span><span class="dd-caret">▾</span></button>
+            <div class="dd-panel"></div>
+          </div>
+          <div class="dd" data-name="year" data-value="">
+            <button class="dd-trigger" type="button"><span class="dd-value">Año</span><span class="dd-caret">▾</span></button>
+            <div class="dd-panel"></div>
+          </div>
+        </div>
+        <div class="field-error" id="dobError"></div>
+        <button class="cta-btn" id="step4Next" type="button">✦ CONTINUAR LA REVELACIÓN ✦</button>
+        <button class="back-link" data-back="3" type="button">← Volver</button>
+      </div>
+    </section>
+
+    <!-- STEP 5: MINI-REVELAÇÃO -->
+    <section class="step" data-step="5">
+      <p class="step-eyebrow">✦ Primera Revelación ✦</p>
+      <div class="seal-date"><span class="seal-day gold" id="sealDay">—</span><span class="seal-month" id="sealMonth">—</span></div>
+      <h1 class="step-title" id="miniTitle">Tu fecha fue encontrada en el <span class="gold">registro celestial.</span></h1>
+      <p class="step-sub" id="miniSub">Quien nació en este día está bajo la guarda de uno de los 4 arcángeles. Faltan solo 3 respuestas más para revelar cuál de ellos camina contigo.</p>
+      <div class="archangels">
+        <div class="arch"><span class="arch-q">?</span><span class="arch-n">Miguel</span></div>
+        <div class="arch"><span class="arch-q">?</span><span class="arch-n">Gabriel</span></div>
+        <div class="arch"><span class="arch-q">?</span><span class="arch-n">Rafael</span></div>
+        <div class="arch"><span class="arch-q">?</span><span class="arch-n">Uriel</span></div>
+      </div>
+      <p class="reveal-note" id="miniNote">Tu deseo ya fue registrado.</p>
+      <div class="field-wrap">
+        <button class="cta-btn" id="step5Next" type="button">✦ CONTINUAR LA REVELACIÓN ✦</button>
+        <button class="back-link" data-back="4" type="button">← Volver</button>
+      </div>
+    </section>
+
+    <!-- STEP 6: SINAIS -->
+    <section class="step" data-step="6">
+      <p class="step-eyebrow">✦ Las Señales de Tu Ángel ✦</p>
+      <h1 class="step-title" id="signsTitle">¿Has vivido alguno de estos <span class="gold">momentos?</span></h1>
+      <p class="step-sub">Tu ángel de la guarda actúa en silencio. Elige el que más te haya ocurrido.</p>
+      <div class="options" data-q="signs">
+        <button class="option" type="button" data-value="numbers"><span class="marker"></span><span>Vi horas repetidas en el reloj y sentí que no era coincidencia</span></button>
+        <button class="option" type="button" data-value="danger"><span class="marker"></span><span>Escapé de un accidente o peligro que no puedo explicar</span></button>
+        <button class="option" type="button" data-value="dream"><span class="marker"></span><span>Tuve un sueño que pareció demasiado real para ser solo un sueño</span></button>
+        <button class="option" type="button" data-value="warmth"><span class="marker"></span><span>Sentí un calor repentino en el pecho en un momento de angustia u oración</span></button>
+        <button class="option" type="button" data-value="all"><span class="marker"></span><span>Ya he vivido más de uno de estos</span></button>
+      </div>
+      <button class="back-link" data-back="5" type="button">← Volver</button>
+    </section>
+
+    <!-- STEP 7: RELAÇÃO COM DEUS -->
+    <section class="step" data-step="7">
+      <p class="step-eyebrow">✦ Tu Firma Espiritual ✦</p>
+      <h1 class="step-title" id="faithTitle">¿Cómo está tu relación con Dios <span class="gold">en este momento?</span></h1>
+      <p class="step-sub">Deja que el corazón responda — no existe respuesta incorrecta.</p>
+      <div class="options" data-q="scene">
+        <button class="option" type="button" data-value="firm"><span class="marker"></span><span>Firme — oro y confío, aunque siento que mis oraciones no son escuchadas</span></button>
+        <button class="option" type="button" data-value="seeking"><span class="marker"></span><span>Buscando — quiero acercarme, pero siento distancia</span></button>
+        <button class="option" type="button" data-value="returning"><span class="marker"></span><span>Renaciendo — me alejé y estoy volviendo a casa</span></button>
+        <button class="option" type="button" data-value="shaken"><span class="marker"></span><span>En crisis — tengo dudas, pero no solté la fe</span></button>
+        <button class="option" type="button" data-value="all"><span class="marker"></span><span>Todas estas — mi fe es compleja y real</span></button>
+      </div>
+      <button class="back-link" data-back="6" type="button">← Volver</button>
+    </section>
+
+    <!-- STEP 8: SÍMBOLO -->
+    <!-- STEP 8: LOADING ANTES DA IMAGEM -->
+    <section class="step" data-step="8">
+      <div class="pre-wrap">
+        <p class="step-eyebrow">✦ La Revelación Final ✦</p>
+        <div class="halo-loader">
+          <div class="halo-ring"></div>
+          <div class="halo-ring"></div>
+          <div class="halo-ring"></div>
+          <div class="halo-center"></div>
+        </div>
+        <h1 class="step-title" id="preTitle">Preparando tu <span class="gold">imagen sagrada</span>...</h1>
+        <p class="step-sub">Tus respuestas redujeron los arcángeles a solo 4. Ahora tu alma va a mostrar cuál de ellos camina contigo.</p>
+        <ul class="loading-steps" id="preSteps">
+          <li><span class="dot"></span>Analizando tu firma espiritual...</li>
+          <li><span class="dot"></span>Separando a los 4 arcángeles posibles...</li>
+          <li><span class="dot"></span>Ocultando sus símbolos en la imagen sagrada...</li>
+          <li><span class="dot"></span>Abriendo la visión de tu alma...</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- STEP 9: IMAGEM + O QUE ENXERGA PRIMEIRO -->
+    <section class="step" data-step="9">
+      <p class="step-eyebrow">✦ La Revelación Final ✦</p>
+      <h1 class="step-title">¿Qué ve tu alma <span class="gold">primero?</span></h1>
+      <p class="step-sub" id="symbolSub">Mira la imagen con calma. Dentro de ella se esconden los símbolos de los 4 arcángeles — el primero que tus ojos reconozcan es el de tu ángel.</p>
+      <div class="ror-frame"><img src="imagen_sagrada.jpg" alt="Imagen sagrada" width="1200" height="1200"></div>
+      <p class="ror-ask">Elige lo primero que viste</p>
+      <div class="object-grid">
+        <button class="object-card" type="button" data-value="sword">
+          <span class="object-icon">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 6 L36 42 L32 46 L28 42 Z" fill="currentColor" fill-opacity="0.25" stroke-width="1.8"/>
+              <line x1="17" y1="44" x2="47" y2="44" stroke-width="3" fill="none"/>
+              <line x1="32" y1="44" x2="32" y2="56" stroke-width="3" fill="none"/>
+              <circle cx="32" cy="59" r="4" fill="currentColor" fill-opacity="0.35" stroke-width="1.8"/>
+            </svg>
+          </span>
+          <span class="object-label">Espada</span>
+        </button>
+        <button class="object-card" type="button" data-value="trumpet">
+          <span class="object-icon">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 38 L36 28 L48 14"/>
+              <path d="M36 28 C38 34, 42 40, 52 46 C46 50, 38 48, 34 44"/>
+              <circle cx="12" cy="38" r="6"/>
+            </svg>
+          </span>
+          <span class="object-label">Trompeta</span>
+        </button>
+        <button class="object-card" type="button" data-value="torch">
+          <span class="object-icon">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 6 C38 13, 42 18, 40 25 C39 29, 35 31, 32 31 C29 31, 25 29, 24 25 C22 18, 26 14, 32 6 Z" fill="currentColor" fill-opacity="0.25"/>
+              <path d="M32 16 C34 20, 35 23, 33 26"/>
+              <path d="M23 33 L41 33 L37 39 L27 39 Z"/>
+              <path d="M28 39 L30 58 L34 58 L36 39"/>
+            </svg>
+          </span>
+          <span class="object-label">Antorcha</span>
+        </button>
+        <button class="object-card" type="button" data-value="fish">
+          <span class="object-icon">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 32 C10 32, 20 18, 42 18 C52 18, 56 25, 56 32 C56 39, 52 46, 42 46 C20 46, 10 32, 10 32 Z"/>
+              <path d="M10 32 L4 22 M10 32 L4 42"/>
+              <circle cx="46" cy="28" r="2" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span class="object-label">Pez</span>
+        </button>
+      </div>
+      <button class="back-link" data-back="7" type="button">← Volver</button>
+    </section>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-wrap" id="loadingWrap">
+    <div class="halo-loader">
+      <div class="halo-ring"></div>
+      <div class="halo-ring"></div>
+      <div class="halo-ring"></div>
+      <div class="halo-center"></div>
+    </div>
+    <h2 class="loading-title" id="loadingTitle">Revelando a tu ángel...</h2>
+    <p class="loading-sub">Por favor espera mientras los cielos se alinean y tu ángel de la guarda es revelado.</p>
+    <ul class="loading-steps" id="loadingSteps">
+      <li><span class="dot"></span>Revisando tus respuestas sagradas...</li>
+      <li><span class="dot"></span>Cruzando datos con el registro celestial...</li>
+      <li><span class="dot"></span>Decodificando tu frecuencia espiritual...</li>
+      <li><span class="dot"></span>Identificando al arcángel que camina contigo...</li>
+      <li><span class="dot"></span>Confirmando su nombre sagrado...</li>
+      <li><span class="dot"></span>Preparando tu cántico personalizado...</li>
+      <li><span class="dot"></span>Abriendo la puerta de la revelación...</li>
+    </ul>
+  </div>
+</main>
+
+<script>
+  // progresso anda rápido no começo e devagar no fim
+  var PROGRESS = [0, 8, 20, 33, 46, 58, 70, 82, 90, 96];
+  var state = { step: 1, name: '', dob: { d: '', m: '', y: '' }, answers: {} };
+  var DESIRE_TXT = {
+    money: 'de paz financiera',
+    family: 'de proteger a tu familia',
+    health: 'de salud',
+    love: 'de vivir un amor verdadero',
+    work: 'de crecer en el trabajo'
+  };
+
+  // ---------- DROPDOWNS ----------
+  var MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+
+  function ddPopulate(name, options) {
+    var dd = document.querySelector('.dd[data-name="' + name + '"]');
+    if (!dd) return;
+    var panel = dd.querySelector('.dd-panel'); panel.innerHTML = '';
+    options.forEach(function(opt) {
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'dd-option';
+      btn.setAttribute('data-value', String(opt.value));
+      btn.textContent = opt.label;
+      panel.appendChild(btn);
+    });
+  }
+  function ddValue(name) { var dd = document.querySelector('.dd[data-name="' + name + '"]'); return dd ? (dd.dataset.value || '') : ''; }
+  function ddSet(dd, value, label) {
+    dd.dataset.value = value;
+    dd.querySelector('.dd-value').textContent = label;
+    dd.querySelectorAll('.dd-option').forEach(function(o) { o.classList.toggle('selected', o.getAttribute('data-value') === String(value)); });
+  }
+  function ddClose(dd) { dd.classList.remove('open'); }
+  function ddOpen(dd) {
+    document.querySelectorAll('.dd.open').forEach(function(o) { if (o !== dd) ddClose(o); });
+    dd.classList.add('open');
+  }
+  (function populateDates() {
+    ddPopulate('month', MONTHS.map(function(m, i) { return { value: i + 1, label: m }; }));
+    var days = []; for (var d = 1; d <= 31; d++) days.push({ value: d, label: String(d) });
+    ddPopulate('day', days);
+    var years = []; var nowY = new Date().getFullYear();
+    for (var y = nowY - 18; y >= nowY - 90; y--) years.push({ value: y, label: String(y) });
+    ddPopulate('year', years);
+  })();
+
+  document.addEventListener('click', function(e) {
+    var trigger = e.target.closest('.dd-trigger');
+    if (trigger) { var dd = trigger.closest('.dd'); if (dd.classList.contains('open')) ddClose(dd); else ddOpen(dd); return; }
+    var opt = e.target.closest('.dd-option');
+    if (opt) { var dd2 = opt.closest('.dd'); ddSet(dd2, opt.getAttribute('data-value'), opt.textContent); ddClose(dd2); setError('dobError', ''); return; }
+    if (!e.target.closest('.dd')) document.querySelectorAll('.dd.open').forEach(ddClose);
+  });
+
+  // ---------- PERSONALIZAÇÃO ----------
+  function firstName() {
+    var f = (state.name.split(/\s+/)[0] || '').trim();
+    return f ? f.charAt(0).toUpperCase() + f.slice(1).toLowerCase() : '';
+  }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+  function personalize(n) {
+    var f = esc(firstName());
+    if (n === 4 && f) document.getElementById('dobTitle').innerHTML = f + ', ¿cuándo <span class="gold">naciste?</span>';
+    if (n === 5) {
+      document.getElementById('sealDay').textContent = state.dob.d || '—';
+      document.getElementById('sealMonth').textContent = state.dob.m ? MONTHS[Number(state.dob.m) - 1] : '';
+      var when = state.dob.d && state.dob.m ? state.dob.d + ' de ' + MONTHS[Number(state.dob.m) - 1].toLowerCase() : 'este día';
+      document.getElementById('miniTitle').innerHTML = (f ? f + ', tu' : 'Tu') + ' fecha fue encontrada en el <span class="gold">registro celestial.</span>';
+      var ARCH = ['Miguel', 'Gabriel', 'Rafael', 'Uriel'];
+      var arch = ARCH[((Number(state.dob.m) || 1) - 1) % 4];
+      document.getElementById('miniSub').textContent = 'Quien nació el ' + when + ' está bajo la guarda del Arcángel ' + arch + '. Faltan solo 3 respuestas más para revelar cuál de ellos camina contigo.';
+      var d = DESIRE_TXT[state.answers.desire];
+      document.getElementById('miniNote').textContent = d ? 'Tu deseo ' + d + ' ya fue registrado.' : 'Tu deseo ya fue registrado.';
+    }
+    if (n === 6 && f) document.getElementById('signsTitle').innerHTML = f + ', ¿has vivido alguno de estos <span class="gold">momentos?</span>';
+    if (n === 7 && f) document.getElementById('faithTitle').innerHTML = f + ', ¿cómo está tu relación con Dios <span class="gold">en este momento?</span>';
+    if (n === 8) document.getElementById('preTitle').innerHTML = (f ? f + ', estamos preparando tu ' : 'Preparando tu ') + '<span class="gold">imagen sagrada</span>...';
+    if (n === 9 && f) document.getElementById('symbolSub').textContent = f + ', mira la imagen con calma. Dentro de ella se esconden los símbolos de los 4 arcángeles — el primero que tus ojos reconozcan es el de tu ángel.';
+  }
+
+  // ---------- NAVIGATION ----------
+  function showStep(n) {
+    state.step = n;
+    personalize(n);
+    document.getElementById('quiz-ui').style.display = '';
+    document.querySelectorAll('#quiz-ui .step').forEach(function(el) {
+      el.classList.toggle('active', Number(el.dataset.step) === n);
+    });
+    document.getElementById('stepIndicator').textContent = 'Revelación ' + PROGRESS[n] + '% completada';
+    document.getElementById('progressFill').style.width = PROGRESS[n] + '%';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (n === 8) runPreload();
+  }
+
+  // ---------- STEP 8: LOADING ANTES DA IMAGEM ----------
+  var preTick = null;
+  function runPreload() {
+    var li = document.querySelectorAll('#preSteps li');
+    li.forEach(function(l) { l.classList.remove('active', 'done'); });
+    clearInterval(preTick);
+    var i = 0; li[0].classList.add('active');
+    preTick = setInterval(function() {
+      li[i].classList.remove('active'); li[i].classList.add('done'); i++;
+      if (i < li.length) { li[i].classList.add('active'); return; }
+      clearInterval(preTick);
+      setTimeout(function() { if (state.step === 8) showStep(9); }, 450);
+    }, 1100);
+  }
+  showStep(1);
+
+  function setError(id, msg) { var el = document.getElementById(id); if (el) el.textContent = msg || ''; }
+
+  // ---------- OPÇÕES (avançam sozinhas) ----------
+  document.querySelectorAll('.options').forEach(function(group) {
+    var qName = group.getAttribute('data-q');
+    group.querySelectorAll('.option').forEach(function(opt) {
+      opt.addEventListener('click', function() {
+        group.querySelectorAll('.option').forEach(function(o) { o.classList.remove('selected'); });
+        opt.classList.add('selected');
+        state.answers[qName] = opt.getAttribute('data-value');
+        try { sessionStorage.setItem('quiz_' + qName, state.answers[qName]); } catch (e) {}
+        setTimeout(function() {
+          var current = state.step;
+          if (current < 8) showStep(current + 1);
+        }, 320);
+      });
+    });
+  });
+
+  // ---------- STEP 3: NOME ----------
+  var nameInput = document.getElementById('nameInput');
+  document.getElementById('step3Next').addEventListener('click', function() {
+    var v = (nameInput.value || '').trim();
+    if (v.length < 2) { setError('nameError', 'Por favor, escribe tu primer nombre para que tu ángel te reconozca.'); nameInput.focus(); return; }
+    setError('nameError', ''); state.name = v;
+    try { sessionStorage.setItem('quiz_name', v); } catch (e) {}
+    nameInput.blur();
+    showStep(4);
+  });
+  nameInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('step3Next').click(); } });
+  nameInput.addEventListener('input', function() { if (nameInput.value.trim().length >= 2) setError('nameError', ''); });
+
+  // ---------- STEP 4: DATA ----------
+  document.getElementById('step4Next').addEventListener('click', function() {
+    var m = ddValue('month'), d = ddValue('day'), y = ddValue('year');
+    if (!m || !d || !y) { setError('dobError', 'Por favor, selecciona día, mes y año de tu nacimiento.'); return; }
+    setError('dobError', ''); state.dob = { d: d, m: m, y: y };
+    try { sessionStorage.setItem('quiz_dob', y + '-' + m + '-' + d); } catch (e) {}
+    showStep(5);
+  });
+
+  // ---------- STEP 5: MINI-REVELAÇÃO ----------
+  document.getElementById('step5Next').addEventListener('click', function() { showStep(6); });
+
+  // Volver
+  document.querySelectorAll('[data-back]').forEach(function(btn) {
+    btn.addEventListener('click', function() { showStep(Number(btn.getAttribute('data-back'))); });
+  });
+
+  // ---------- STEP 9: O QUE ENXERGOU PRIMEIRO ----------
+  document.querySelectorAll('.object-card').forEach(function(card) {
+    card.addEventListener('click', function() {
+      state.answers.vision = card.getAttribute('data-value');
+      try { sessionStorage.setItem('quiz_vision', state.answers.vision); } catch (e) {}
+      startLoading();
+    });
+  });
+
+  // ---------- LOADING -> RESULTADO ----------
+  function startLoading() {
+    document.getElementById('quiz-ui').style.display = 'none';
+    var wrap = document.getElementById('loadingWrap');
+    wrap.classList.add('active');
+    window.scrollTo({ top: 0 });
+
+    var f = esc(firstName());
+    document.getElementById('loadingTitle').innerHTML = f ? 'Revelando el ángel de <span class="gold">' + f + '</span>...' : 'Revelando a tu ángel...';
+
+    var steps = document.querySelectorAll('#loadingSteps li');
+    var i = 0;
+    steps[0].classList.add('active');
+    var tick = setInterval(function() {
+      steps[i].classList.remove('active'); steps[i].classList.add('done'); i++;
+      if (i < steps.length) steps[i].classList.add('active'); else clearInterval(tick);
+    }, 700);
+
+    setTimeout(function() {
+      var ANGEL_MAP = { sword: 'michael', trumpet: 'gabriel', fish: 'raphael', torch: 'uriel', harp: 'uriel' };
+      var angel = ANGEL_MAP[state.answers.vision] || 'michael';
+      var qs2 = window.location.search ? '&' + window.location.search.slice(1) : '';
+      window.location.href = '../resultangel7es2/?angel=' + angel + qs2;
+    }, 5500);
+  }
+</script>
+
+</body>
+</html>
