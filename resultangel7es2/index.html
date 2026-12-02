@@ -316,7 +316,7 @@ function buildRedirectUrl(base) {
       <button class="plan plan-life" type="button" data-plan="life">
         <span class="plan-flag">✦ Mejor valor ✦</span>
         <span class="plan-name">Acceso de Por Vida</span>
-        <span class="plan-price money-big" data-usd="13.90"><small>$</small>13<small>.90</small></span>
+        <span class="plan-price money-big" data-usd="12.90"><small>$</small>12<small>.90</small></span>
         <span class="plan-note">Pago único · tuyo para siempre</span>
         <span class="plan-go">✦ QUIERO EL DE POR VIDA ✦</span>
       </button>
@@ -354,7 +354,7 @@ function buildRedirectUrl(base) {
     <p class="modal-eyebrow">✦ Espera — Una Bendición Antes de Continuar ✦</p>
     <h2 class="modal-title" id="upsellTitle">Llévate el <span class="gold">Acceso de Por Vida</span> por menos</h2>
     <p class="modal-lead">En lugar de pagar <span class="money" data-usd="6.90">$6.90</span> cada mes, asegura el acceso completo para siempre — solo en esta pantalla:</p>
-    <p class="modal-old">De <s class="money" data-usd="13.90">$13.90</s> por solo</p>
+    <p class="modal-old">De <s class="money" data-usd="12.90">$12.90</s> por solo</p>
     <div class="modal-price gold money-big" data-usd="9.90"><small>$</small>9<small>.90</small></div>
     <p class="modal-note">Pago único · nunca más pagas nada</p>
     <div class="compare">
@@ -384,7 +384,7 @@ function buildRedirectUrl(base) {
 <script>
 var PLAN_URL = {
   month:     'https://checkout.mundpay.com/01a20976-f145-7388-b357-aeee035d035c?ref=', // mensual US$6,90
-  life:      'https://checkout.mundpay.com/01a20bc8-abbe-73cc-8cd2-cc9017b803ce?ref=', // de por vida US$13,90
+  life:      'https://checkout.mundpay.com/01a20bc8-abbe-73cc-8cd2-cc9017b803ce?ref=', // de por vida US$12,90
   lifePromo: 'https://checkout.mundpay.com/01a20bc9-2057-71a9-84b0-56046964ab6c?ref='  // de por vida US$9,90 (popup)
 };
 var BACK_URL = '../backredirectes2/index.html';
@@ -546,7 +546,7 @@ document.getElementById('exitYes').addEventListener('click', function(){ openMod
 /* ===== Selector de país / moneda =====
    Los checkouts cobran en USD. Aquí solo se muestra el valor aproximado en la moneda local.
    - .money[data-usd]      → texto ("$16.90" o "$71.000")
-   - .money-big[data-usd]  → precio grande (<small>$</small>13<small>.90</small>)
+   - .money-big[data-usd]  → precio grande (<small>$</small>12<small>.90</small>)
    - .usd-note             → visible solo cuando la moneda es distinta de USD
    País inicial: elección guardada → país por IP (ipapi.co) → EE. UU. */
 (function() {
